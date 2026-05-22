@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Config {
+  id               Int     @id @default(1)
+  slug             String  @unique
+  companyName      String
+  logoUrl          String?
+  primaryColor     String  @default("#1a5c3a")
+  accentColor      String  @default("#f5f0e8")
+  adminEmail       String  @default("")
+  senderEmail      String  @default("")
+  senderPassword   String  @default("")
+  smtpHost         String  @default("")
+  smtpPort         Int     @default(587)
+  smtpSecure       Boolean @default(false)
+  warehouseAddress String  @default("")
+  warehouseLat     Float   @default(0)
+  warehouseLng     Float   @default(0)
+  deliveryPricePerKm Float @default(0.4)
+  helmetPrice      Float   @default(1.0)
+  isActive         Boolean @default(true)
+  adminPasswordHash String @default("")
+}
+
+model BikeType {
+  id           Int     @id @default(autoincrement())
+  configId     Int
+  code         String
+  displayName  String
+  subtitle     String
+  icon         String  @default("city")
+  halfDayPrice Float
+  fullDayPrice Float
+  isActive     Boolean @default(true)
+  sortOrder    Int     @default(0)
+}
+
+model Duration {
+  id             Int     @id @default(autoincrement())
+  configId       Int
+  code           String
+  displayName    String
+  subtitle       String
+  nbDays         Int
+  isHalfDay      Boolean @default(false)
+  discountPct    Float   @default(0)
+  priceOnRequest Boolean @default(false)
+  isActive       Boolean @default(true)
+  sortOrder      Int     @default(0)
+}
+
+model QuoteRequest {
+  id              Int      @id @default(autoincrement())
+  configId        Int
+  createdAt       DateTime @default(now())
+  bikesJson       String
+  durationCode    String
+  durationLabel   String
+  requestedDate   String
+  arrivalTime     String
+  helmetCount     Int      @default(0)
+  deliveryType    String
+  deliveryAddress String?
+  deliveryKm      Float?
+  deliveryCost    Float?
+  estimatedTotal  Float
+  fullName        String
+  email           String
+  phone           String
+  message         String?
+}
